@@ -37,6 +37,8 @@ To try a local build, extract the release ZIP or run `pnpm run build` after inst
 
 ## Compatibility and privacy
 
+Read the [privacy policy](PRIVACY.md) for details on what the extension reads, what stays in Chrome and what Amazon receives.
+
 The [marketplace list](src/marketplaces.ts) includes Amazon in Australia, Canada, France, Germany, India, Italy, Japan, Spain, the UK and the US. Controls follow the page language in English, French, German, Italian, Japanese and Spanish, with English as the fallback. The extension recognizes the legacy desktop layouts, the newer subscriptions grid, the deliveries hub and delivery details. Amazon varies layouts and wording by account and region. Unrecognized controls or results can stop the process.
 
 The extension runs a small page check on these Amazon sites to catch regional confirmation redirects. It loads the controls on relevant pages. It uses the `storage` permission for one temporary job in Chrome’s extension session storage. The job includes the tab, document, storefront, product names, subscription IDs, progress and, briefly, a delivery destination. When Amazon shows an account greeting, the extension compares a per-job digest of it to detect changes. It doesn’t save the greeting. This check cannot distinguish accounts with the same greeting.
