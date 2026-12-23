@@ -1,6 +1,3 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
 name: build
 
 on:
@@ -9,10 +6,13 @@ on:
     pull_request:
         branches: [main]
 
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest
-
+        timeout-minutes: 15
         steps:
             - uses: actions/checkout@v7
             - uses: pnpm/action-setup@v6
@@ -21,11 +21,16 @@ jobs:
                   node-version: 24
                   cache: 'pnpm'
 
-            - run: pnpm install
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm run format:check
             - run: pnpm run lint
+            - run: pnpm run typecheck
             - run: pnpm run test
             - run: pnpm run build-zip
-            - name: 'Upload Artifact'
+            - run: pnpm exec playwright install --with-deps --no-shell chromium
+            - run: pnpm run test:browser
+            - name: Upload tested extension
               uses: actions/upload-artifact@v7
               with:
                   path: chrome-subscribe-save-oneclick-cancel.zip
+                  if-no-files-found: error

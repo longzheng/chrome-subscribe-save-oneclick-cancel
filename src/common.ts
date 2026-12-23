@@ -1,43 +1,98 @@
-import { getCancelQueue } from './sessionStorage';
+import { CancellationError, WAIT_MS, type Problem } from './job';
 
-// since the MutationObserver may run multiple times
-// we don't want to re-add the cancel button if it's already been added
-export const ONECLICK_CANCEL_ATTRIBUTE = 'data-oneclick-cancel';
+export function visible(node: HTMLElement) {
+    if (!node.isConnected || node.closest('[hidden], [aria-hidden="true"], .aok-hidden, .a-hidden')) return false;
+    if (typeof node.checkVisibility === 'function') return node.checkVisibility({ checkVisibilityCSS: true });
+    return node.style.display !== 'none' && node.style.visibility !== 'hidden';
+}
 
-let triggeredSubscriptionId: string | null = null;
+export function usable(node: HTMLElement) {
+    return visible(node) && !node.matches(':disabled, [aria-disabled="true"]') && !node.closest('[inert]');
+}
 
-export async function processCancelQueue(itemCancelButtonButtonBySubscriptionId: Map<string, HTMLButtonElement>) {
-    // no cancel button found, page may not have finished loading
-    if (itemCancelButtonButtonBySubscriptionId.size === 0) {
-        return;
+export function readId(url: URL) {
+    const ids = url.searchParams.getAll('subscriptionId');
+    if (ids.length > 1 || ids[0]?.trim() === '') throw new CancellationError('wrongItem');
+    return ids[0] ?? null;
+}
+
+export function localUrl(href: string) {
+    let url: URL;
+    try {
+        url = new URL(href, document.baseURI);
+    } catch {
+        throw new CancellationError('wrongItem');
     }
+    if (url.origin !== location.origin || url.username || url.password) throw new CancellationError('wrongItem');
+    return url;
+}
 
-    const cancelQueue = await getCancelQueue();
+function normalize(text: string) {
+    return text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+}
 
-    if (cancelQueue.length === 0) {
-        return;
-    }
+// Only allow a prefix match for a visibly truncated title.
+function truncated(short: string, full: string) {
+    const prefix = short.slice(0, -3).trimEnd();
+    return short.endsWith('...') && prefix.length >= 8 && full.startsWith(prefix);
+}
 
-    // loop through each item in the cancel queue
-    for (const subscriptionId of cancelQueue) {
-        if (subscriptionId === triggeredSubscriptionId) {
-            return;
+export function sameProduct(a: string, b: string) {
+    const left = normalize(a);
+    const right = normalize(b);
+    return left === right || truncated(left, right) || truncated(right, left);
+}
+
+// Each wait owns its observer and timer. A late dialog must never inherit a prior attempt.
+export function waitFor<T>(
+    read: () => T | null,
+    signal: AbortSignal,
+    problem: Problem = 'timeout',
+    timeout = WAIT_MS,
+): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+        const observer = new MutationObserver(check);
+        const timer = window.setTimeout(() => fail(new CancellationError(problem)), timeout);
+        function cleanup() {
+            observer.disconnect();
+            window.clearTimeout(timer);
+            signal.removeEventListener('abort', aborted);
+        }
+        function fail(reason: unknown) {
+            cleanup();
+            reject(reason);
+        }
+        function aborted() {
+            fail(signal.reason);
+        }
+        function check() {
+            try {
+                signal.throwIfAborted();
+                const value = read();
+                if (value !== null) {
+                    cleanup();
+                    resolve(value);
+                }
+            } catch (error) {
+                fail(error);
+            }
         }
 
-        const cancelButton = itemCancelButtonButtonBySubscriptionId.get(subscriptionId);
+        signal.addEventListener('abort', aborted, { once: true });
+        observer.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+        check();
+    });
+}
 
-        // due to the asynchronous nature of the page loading
-        // there's a chance the subscription hasn't been loaded/rendered onto the page yet
-        // if we can't find the cancel button, just skip this item
-        // we assume a future trigger from the MutationObserver will handle this
-        // worst case scenario the subscription is never found and we try forever
-        if (!cancelButton) {
-            continue;
-        }
-
-        // click on the cancel button
-        triggeredSubscriptionId = subscriptionId;
-        cancelButton.click();
-        return;
-    }
+export function productName(node: HTMLElement) {
+    const title = node.querySelector<HTMLElement>(
+        '[data-testid*="product-title"], [data-testid*="subscription-title"], .subscription-product-title, .subscription-title, .product-title, .subscription-product-name, h3, h4',
+    );
+    const name =
+        node.dataset['productTitle'] ||
+        title?.textContent?.trim() ||
+        node.querySelector<HTMLImageElement>('img[alt]')?.alt.trim() ||
+        Array.from(node.childNodes).find((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim())
+            ?.textContent;
+    return (name ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
 }

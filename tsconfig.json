@@ -8,11 +8,12 @@
         "esModuleInterop": true,
         "sourceMap": false,
         "noEmitOnError": true,
-        "jsx": "react",
-        "types": ["chrome"],
+        "types": ["chrome", "vite/client"],
         "lib": ["ESNext", "DOM"],
         "exactOptionalPropertyTypes": false,
-        "allowUnreachableCode": true
+        "resolveJsonModule": true,
+        "allowImportingTsExtensions": true,
+        "noEmit": true
     },
     "include": ["src", "manifest.config.ts", "vite.config.ts"]
 }
