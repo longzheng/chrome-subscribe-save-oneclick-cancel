@@ -59,11 +59,8 @@ header {
     color: var(--muted);
 }
 header .brand {
-    color: #142a38;
-    display: grid;
-    place-items: center;
-    background: #ffbd54;
-    border-radius: 50%;
+    background: url('./brand.svg?inline') center / contain no-repeat;
+    flex: none;
     width: 26px;
     height: 26px;
 }

@@ -1,0 +1,105 @@
+body {
+    color: #0f1519;
+    background: white;
+}
+nav {
+    background: #202e3f;
+    color: white;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 26px;
+    padding: 0 32px;
+    font-size: 15px;
+}
+nav strong {
+    margin-right: auto;
+    font-size: 24px;
+    letter-spacing: -0.8px;
+}
+nav i {
+    font-style: normal;
+    color: #ffb23e;
+}
+nav b {
+    color: #ffc16b;
+    border-bottom: 4px solid #ffab28;
+    padding: 16px 0 12px;
+}
+main {
+    max-width: none;
+    padding: 0 32px;
+    margin: 0 auto;
+}
+#cardHeader {
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 22px 0 19px;
+}
+h1 {
+    font-size: 30px;
+    letter-spacing: -0.9px;
+    margin: 0;
+}
+#subscriptionsDesktopGridLayout {
+    grid-template-columns: repeat(4, 1fr);
+}
+article {
+    padding: 16px;
+    border-color: #d5d9d9;
+    border-radius: 10px;
+}
+article::before {
+    display: block;
+    content: '';
+    margin: 12px auto 24px;
+    width: 176px;
+    height: 176px;
+    background-image: var(--products);
+    background-size: 400% 400%;
+}
+article p {
+    margin: 5px 0 14px;
+}
+h3 {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+}
+
+@media (max-width: 1120px) {
+    #subscriptionsDesktopGridLayout {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+    }
+    main {
+        padding: 0 25px 25px;
+    }
+    nav {
+        padding: 0 37px 0 25px;
+        font-size: 19px;
+    }
+    nav strong {
+        font-size: 28px;
+    }
+    nav b {
+        padding: 21px 0 17px;
+    }
+    article {
+        padding: 13px;
+    }
+    article::before {
+        width: 164px;
+        height: 164px;
+        margin: 20px auto 26px;
+    }
+    article h3 {
+        font-size: 15px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+    article p {
+        margin: 6px auto;
+        font-size: 14px;
+    }
+}

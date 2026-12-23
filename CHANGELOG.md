@@ -11,6 +11,7 @@ This release brings the cancellation fixes and redesigned interface together.
 - A delivery opened from the hub shows its products before you confirm. Saved or shared delivery links cannot authorize cancellation.
 - On Amazon Australia, the extension recognizes delivery cards that open through the product title. It checks the name in Amazon’s details window before using the subscription ID.
 - Follow progress in a panel you can minimize. Updated controls include keyboard focus, product-specific accessible names, reduced-motion support and six interface languages.
+- Look for the new orange parcel icon in Chrome and on the review and progress panels.
 
 ### Stay in control
 

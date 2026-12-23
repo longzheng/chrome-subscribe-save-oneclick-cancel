@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <base href="../tmp/store/" />
+        <title>Cancel Amazon Subscribe &amp; Save subscriptions</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+            }
+            section {
+                position: relative;
+                width: 1280px;
+                height: 800px;
+                overflow: hidden;
+                background: radial-gradient(ellipse 108% 125% at 1% 100%, #ffdb7d 0%, #ffbf42 48%, #ffa817 95%);
+                color: #10283e;
+                font-family: system-ui, sans-serif;
+            }
+            img,
+            div,
+            svg,
+            h1 {
+                position: absolute;
+                margin: 0;
+            }
+            img {
+                height: auto;
+                display: block;
+            }
+            .shot {
+                box-shadow:
+                    0 14px 36px -6px #9239004a,
+                    0 2px 7px #973c001a;
+                border-radius: 17px;
+            }
+
+            .list {
+                left: 42px;
+                top: 89px;
+                width: 546px;
+            }
+            .lens {
+                display: grid;
+                place-items: center;
+                left: 567px;
+                top: 37px;
+                width: 305px;
+                height: 305px;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 9px solid #fff481;
+                background: linear-gradient(#202e3f 0 29%, #fff 29% 70%, #f8f9fa 70% 100%);
+                box-shadow:
+                    0 12px 24px #9d4a0033,
+                    0 3px 4px #9d4a0018;
+            }
+            .lens::before {
+                content: 'Subscriptions';
+                font-size: 22px;
+                font-weight: 700;
+                position: absolute;
+                top: 47px;
+                color: #ffbc52;
+                border-bottom: 5px solid #ffab28;
+                padding-bottom: 9px;
+                line-height: 1.2;
+            }
+            .lens::after {
+                content: '';
+                position: absolute;
+                inset: 70% 0 0;
+                border-top: 1px solid #cbd0d4;
+            }
+            .lens img {
+                width: 276px;
+            }
+            .cursor {
+                left: 756px;
+                top: 188px;
+                width: 125px;
+                filter: drop-shadow(1px 4px 2px #08131b40);
+            }
+            .complete {
+                width: 440px;
+                left: 790px;
+                top: 323px;
+                border-radius: 26px;
+                overflow: hidden;
+            }
+            .complete img {
+                position: relative;
+                width: 100%;
+                margin-top: -1px;
+            }
+            .detail {
+                text-align: center;
+            }
+            .detail h2 {
+                font-weight: 760;
+                letter-spacing: -1.5px;
+                font-size: 53px;
+                line-height: 1.1;
+                margin: 49px 0 14px;
+            }
+            .detail p {
+                margin: 0;
+                font-size: 25px;
+                line-height: 1.35;
+                font-weight: 500;
+                letter-spacing: -0.2px;
+            }
+            .detail img {
+                left: 64px;
+                top: 207px;
+            }
+            .detail .cursor {
+                left: 260px;
+                top: 658px;
+            }
+
+            h1 {
+                left: 895px;
+                top: 52px;
+                font-size: 42px;
+                line-height: 1.04;
+                letter-spacing: -0.9px;
+                font-weight: 755;
+            }
+            h1 strong {
+                display: block;
+                width: fit-content;
+                white-space: nowrap;
+                margin-top: 22px;
+                transform: rotate(-3deg);
+                border-radius: 12px;
+                background: #10283e;
+                box-shadow: 0 6px 0 #c46c0d;
+                color: #ffcf47;
+                padding: 6px 18px 11px;
+                font-size: 60px;
+                letter-spacing: -1.6px;
+                font-weight: 850;
+                line-height: 1.09;
+            }
+        </style>
+    </head>
+    <body>
+        <section id="01-overview">
+            <img class="shot list" src="list.png" alt="A subscription list with 14 products" />
+            <svg width="1280" height="800" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+                <path stroke="#ffb115" d="M289 144c85-3 169-7 261 10m-22-21 26 22-32 12" />
+                <path stroke="white" d="M647 352c3 52 79 43 108 90m-40-8 42 13 6-38" />
+            </svg>
+            <div class="lens"><img src="button.png" alt="Cancel these 14 subscriptions" /></div>
+            <svg
+                class="cursor"
+                viewBox="0 0 120 120"
+                fill="#0b2034"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <g id="click">
+                    <path
+                        d="M26 28 14 20M21 42H5M37 23l-4-9M52 23l6-9M25 56l-12 11"
+                        stroke="#10283e"
+                        stroke-width="6"
+                    />
+                    <path d="m40 25 71 29-29 11 21 28-14 10-21-28-17 22z" stroke-width="4" />
+                </g>
+            </svg>
+
+            <h1>Cancel Amazon<br />Subscribe &amp; Save<br />subscriptions <strong>in one click</strong></h1>
+            <div class="shot complete">
+                <img src="complete.png" alt="Cancellation complete with 14 of 14 confirmed" />
+            </div>
+        </section>
+        <section id="02-subscriptions" class="detail">
+            <h2>Cancel a single subscription</h2>
+            <p>Choose <strong>One-click cancel</strong> under a product to start immediately.</p>
+            <img class="shot" src="02-subscriptions.png" alt="One-click cancel below the coffee subscription" />
+            <svg
+                class="cursor"
+                viewBox="0 0 120 120"
+                fill="#0b2034"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <use href="#click" />
+            </svg>
+        </section>
+        <section id="03-review" class="detail">
+            <h2>Choose what to keep</h2>
+            <p>Uncheck the items you want to keep before you confirm.</p>
+            <img
+                class="shot"
+                src="03-review.png"
+                alt="Coffee, hand wash and dishwasher tablets selected. Baby wipes unchecked."
+            />
+        </section>
+        <section id="04-progress" class="detail">
+            <h2>Follow each cancellation</h2>
+            <p>Keep the tab open. You can minimize the panel or stop at any time.</p>
+            <img class="shot" src="04-progress.png" alt="Two cancellations confirmed and one in progress" />
+        </section>
+        <section id="05-results" class="detail">
+            <h2>See what Amazon confirmed</h2>
+            <p>Three subscriptions were cancelled. The one you left unchecked stays active.</p>
+            <img
+                class="shot"
+                src="05-results.png"
+                alt="Three confirmed results and the remaining subscription for baby wipes"
+            />
+        </section>
+    </body>
+</html>

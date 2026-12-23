@@ -3,7 +3,7 @@ import { displayName, language, t } from './messages';
 import styles from './panel.css?inline';
 
 const paths = {
-    cancel: 'M4 11a8 8 0 0 1 13-5l2 2M19 4v4h-4M20 13a8 8 0 0 1-13 5l-2-2M5 20v-4h4M3 21 21 3',
+    cancel: 'M9 4a8.5 8.5 0 0 1 11 5l1-5M20 9l-5-1M15 20A8.5 8.5 0 0 1 4 15l-1 5M4 15l5 1M4 4l16 16',
     close: 'M6 6l12 12M6 18 18 6',
     minimize: 'M5 12h14',
     expand: 'm6 15 6-6 6 6',
@@ -67,7 +67,7 @@ function iconButton(name: 'close' | 'expand' | 'minimize', label: string, action
 function header(text = t('brand')) {
     const bar = el('header');
     const brand = el('span', '', 'brand');
-    brand.append(icon('cancel'));
+    brand.setAttribute('aria-hidden', 'true');
     bar.append(brand, el('span', text));
     return bar;
 }

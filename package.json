@@ -11,6 +11,7 @@
     },
     "type": "module",
     "scripts": {
+        "artwork": "node artwork/icons.mjs && pnpm run build-zip && node artwork/screenshots.mjs",
         "dev": "vite",
         "build": "pnpm run clean && vite build",
         "clean": "rimraf dist chrome-subscribe-save-oneclick-cancel.zip",

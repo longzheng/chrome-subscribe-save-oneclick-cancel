@@ -4,7 +4,7 @@ A Chrome extension that adds cancellation controls to Amazon Subscribe & Save. E
 
 **Cancellation ends recurring deliveries.** To miss just one delivery, use Amazon’s own skip option. Check any orders already placed separately.
 
-![Reviewing four sample subscriptions before cancelling](docs/review.png)
+![Reviewing a selection with three subscriptions checked and one left active](docs/store/screenshots/03-review.png)
 
 _The extension running on a simulated subscriptions page. Products and account activity are fictional._
 
@@ -13,7 +13,7 @@ _The extension running on a simulated subscriptions page. Products and account a
 1. Open **Subscribe & Save** on Amazon and make sure you’re signed in to the right account.
 2. For one product, **One-click cancel** starts immediately. For multiple products, use the button above the subscriptions or on a delivery. From the deliveries hub, the extension opens that delivery first.
 3. For a batch, check the names and count. Uncheck anything you want to keep. **Select all** also lets you clear the list. Confirm once, or choose **Go back** or press Escape to leave without cancelling.
-4. Keep the original tab open. The extension works through the chosen products one at a time and returns to **Subscriptions** after each confirmation. You can minimize the [progress panel](docs/progress.png).
+4. Keep the original tab open. The extension works through the chosen products one at a time and returns to **Subscriptions** after each confirmation. You can minimize the [progress panel](docs/store/screenshots/04-progress.png).
 
 The review covers eligible products already loaded in that list or delivery. More products may appear if you scroll or switch pages. Products loaded after the review opens stay out of the batch. On some delivery pages the extension opens each selected product’s edit dialog to identify it before sending any cancellation.
 
@@ -61,4 +61,4 @@ pnpm run test:browser
 - `pnpm run dev` starts Vite for development. `pnpm run format` formats the source.
 - `pnpm run build-zip` rebuilds `dist/`, writes `chrome-subscribe-save-oneclick-cancel.zip` and checks the archive. `pnpm run verify-zip` repeats the package checks.
 - The browser suite extracts that ZIP into a temporary profile. It intercepts page requests and uses [local fixtures](tests/fixtures.mjs) with fake products. It exercises old and new layouts, multiple tabs, recovery, selection and localized controls. It never needs Amazon credentials. These checks cannot establish compatibility with every live storefront.
-- The [build workflow](.github/workflows/build.yml) runs the checks before uploading the tested ZIP. [Store listing copy](docs/chrome-web-store.md) is maintained separately from the extension bundle.
+- The [build workflow](.github/workflows/build.yml) runs the checks before uploading the tested ZIP. See the [store listing and artwork](docs/chrome-web-store.md) for screenshots, promotional images and instructions for recreating the icons and screenshots.
