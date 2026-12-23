@@ -1,16 +1,11 @@
-const maxRetries = 3;
-const retryDelay = 500;
-
-export async function retryFnAsync<T>(fn: () => Promise<T>) {
-    let retries = 0;
-    while (retries < maxRetries) {
+// Only retry storage operations. Never repeat a user action or a form submission.
+export async function retryFnAsync<T>(fn: () => Promise<T>): Promise<T> {
+    for (let attempt = 1; ; attempt++) {
         try {
             return await fn();
         } catch (error) {
-            console.error('Error in retryFn', error);
-            retries++;
-            await new Promise((resolve) => setTimeout(resolve, retryDelay));
+            if (attempt === 3) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 500));
         }
     }
-    throw new Error('Max retries exceeded');
 }

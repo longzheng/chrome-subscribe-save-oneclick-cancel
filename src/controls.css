@@ -1,0 +1,73 @@
+button[data-oneclick-control] {
+    box-sizing: border-box;
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    margin: 10px 0 0;
+    padding: 8px 14px;
+    max-width: 100%;
+    width: 100%;
+    border: 1px solid #e4b6b4;
+    border-radius: 24px;
+    background: #fff;
+    color: #a42d29;
+    font:
+        600 13px/1.35 'Amazon Ember',
+        system-ui,
+        sans-serif;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+    vertical-align: middle;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+button[data-oneclick-control] > svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    pointer-events: none;
+}
+button[data-oneclick-control='list'],
+button[data-oneclick-control='delivery'] {
+    border-color: #e7b4b2;
+    background: #fff5f4;
+}
+button[data-oneclick-control='list'] {
+    width: auto;
+    margin: 4px 0 4px 16px;
+}
+[data-testid='desktop-delivery-list'] > button[data-oneclick-control] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+    margin: 0;
+}
+button[data-oneclick-control]:hover:enabled {
+    background: #ffece9;
+    border-color: #a42d29;
+}
+button[data-oneclick-control]:active:enabled {
+    background: #ffdfd9;
+}
+button[data-oneclick-control]:focus-visible {
+    outline: 3px solid #007185;
+    outline-offset: 3px;
+}
+button[data-oneclick-control]:disabled {
+    cursor: default;
+    background: #f5f6f6;
+    color: #626e73;
+    border-color: #d5d9d9;
+}
+@media (max-width: 560px) {
+    button[data-oneclick-control='list'] {
+        width: 100%;
+        margin: 10px 0 4px;
+    }
+}
